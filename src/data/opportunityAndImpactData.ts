@@ -2,10 +2,13 @@ export interface OpportunityPathway {
   id: string;
   category: string;
   title: string;
+  readiness: number; // Illustrative relative coordinate (10-90)
+  leverage: number;  // Illustrative relative coordinate (10-90)
   untappedResource: string;
   unmetNeed: string;
   unlockMechanism: string;
-  valueCreated: string;
+  potentialValue: string;
+  keyRisk: string;
   accent: string;
 }
 
@@ -13,94 +16,112 @@ export const OPPORTUNITY_PATHWAYS: OpportunityPathway[] = [
   {
     id: 'opp-ip',
     category: 'Content & IP',
-    title: 'Vernacular Literary IP → Screen Adaptation Pipeline',
-    untappedResource: 'Hundreds of award-winning regional books, plays, and folk archives with dormant adaptation rights.',
-    unmetNeed: 'Studios and OTT platforms overpaying for overseas remakes due to original story scarcity.',
-    unlockMechanism: 'Permissioned regional IP registry with verified chain-of-title and standardized option templates.',
-    valueCreated: 'Original, culturally rooted slates at lower acquisition risk and broader regional resonance.',
+    title: 'Regional Literary IP → Screen Adaptation Pathways',
+    readiness: 24,
+    leverage: 74,
+    untappedResource: 'Published regional books, plays, and oral traditions whose screen-adaptation rights are difficult to discover.',
+    unmetNeed: 'Development desks searching for distinctive, culturally grounded stories beyond familiar urban formulas.',
+    unlockMechanism: 'Permissioned adaptation catalogs with current rights-holder contacts and clear option status.',
+    potentialValue: 'Broader narrative diversity and reduced rights-hunting friction for independent and studio developers.',
+    keyRisk: 'Requires publisher cooperation and legal clarity on underlying translation/adaptation rights.',
     accent: '#F59E0B',
   },
   {
     id: 'opp-talent',
     category: 'Workforce & Craft',
-    title: 'Distributed Regional Craft → Metro & Global Studio Capacity',
-    untappedResource: 'Qualified 3D, VFX, sound, and animation specialists in Tier-2/3 cities and regional theatres.',
-    unmetNeed: '90+ day chronic studio vacancies and soaring metro production overhead.',
-    unlockMechanism: 'Open pipeline credentialing sandbox (USD/ShotGrid) + blind audition triage + remote escrow contracts.',
-    valueCreated: 'Elastic nationwide production capacity with wage parity and zero forced migration.',
+    title: 'Distributed Regional Craft → Flexible Production Capacity',
+    readiness: 52,
+    leverage: 82,
+    untappedResource: 'Skilled lighting, VFX, sound, animation, and craft practitioners working outside primary metro hubs.',
+    unmetNeed: 'Production houses facing seasonal hiring crunches and rising metro overhead.',
+    unlockMechanism: 'Practical skill-readiness briefs (e.g., pipeline file specs), clear remote handoff rules, and fair written terms.',
+    potentialValue: 'Wider hiring access for productions and more sustainable career continuity for regional artists.',
+    keyRisk: 'Remote post workflows still need reliable bandwidth, security compliance, and pipeline supervision.',
     accent: '#38BDF8',
   },
   {
     id: 'opp-exhibition',
     category: 'Audience & Exhibition',
-    title: 'Dead Midweek Screen Inventory → Community Demand Pooling',
-    untappedResource: 'Empty morning and midweek multiplex/single-screen slots across cities and diaspora hubs.',
-    unmetNeed: 'Acclaimed regional and independent films locked out by fixed VPF and tentpole algorithms.',
-    unlockMechanism: 'Pre-committed community ticket pooling guaranteeing exhibitor seat thresholds before showtime locking.',
-    valueCreated: 'New profitable theatrical revenue tier for indies and higher screen utilization for exhibitors.',
+    title: 'Off-Peak Screen Inventory → Community Screening Demand',
+    readiness: 62,
+    leverage: 36,
+    untappedResource: 'Underused morning and midweek slots across multiplexes, single screens, and cultural venues.',
+    unmetNeed: 'Independent, documentary, and regional films struggling to justify wide theatrical release risk.',
+    unlockMechanism: 'Advance community demand-pooling tied directly to transparent ticketing links and flexible venue terms.',
+    potentialValue: 'New exhibition pathways for smaller films and incremental revenue for off-peak venues.',
+    keyRisk: 'High organizing overhead per screening; exhibitor economics vary sharply by city and season.',
     accent: '#10B981',
   },
   {
     id: 'opp-royalty',
-    category: 'Rights & Revenue',
-    title: 'Unclaimed Black-Box Royalties → Automated Cue Reconciliation',
-    untappedResource: '40%+ of global sync and broadcast royalties trapped by missing ISRC/ISAN/IPI metadata.',
-    unmetNeed: 'Composers, lyricists, and independent labels losing predictable recurring income.',
-    unlockMechanism: 'Pre-cleared split sheets at recording + automated cue-sheet validation at broadcast QC gates.',
-    valueCreated: 'Direct recurring royalty liquidity and 8-week → 72-hour sync licensing speed.',
+    category: 'Rights & Metadata',
+    title: 'Unmatched Music & Credit Cues → Cleaner Attribution',
+    readiness: 84,
+    leverage: 64,
+    untappedResource: 'Standard music/media identifiers (ISRC, ISAN, IPI) that are often skipped during hurried deliveries.',
+    unmetNeed: 'Composers, lyricists, and small publishers losing visibility over secondary airplay and sync licensing.',
+    unlockMechanism: 'Pre-recording split sheets paired with straightforward cue-sheet completeness checks at delivery QC.',
+    potentialValue: 'Fewer post-release disputes and faster licensing readiness for future uses.',
+    keyRisk: 'Metadata accuracy alone does not solve broader contract negotiation imbalances.',
     accent: '#2DD4BF',
   },
   {
     id: 'opp-cross-sector',
     category: 'Cross-Sector Transfer',
-    title: 'Cross-Industry Practice Transfer (South Cinema ↔ Creator Economy ↔ Gaming)',
-    untappedResource: 'Solved innovations: South India single-window shoot logistics, Creator real-time audience loops, Gaming agile pipelines.',
-    unmetNeed: 'Adjacent sectors independently rediscovering identical workflows 3–5 years late.',
-    unlockMechanism: 'Context-preserving cross-sector playbooks and interdisciplinary working groups.',
-    valueCreated: 'Compounding operational efficiency across 26+ entertainment sectors without reinventing the wheel.',
-    accent: '#8B5CF6',
+    title: 'Sharing Working Practices Across Adjacent Media Sectors',
+    readiness: 22,
+    leverage: 32,
+    untappedResource: 'Practical lessons from regional film logistics, live-event turnarounds, game-engine pipelines, and creator communities.',
+    unmetNeed: 'Adjacent sectors frequently encountering similar scheduling, rights, or audience-feedback problems in isolation.',
+    unlockMechanism: 'Context-preserving case notes that explain what worked, where it failed, and what conditions differ.',
+    potentialValue: 'Shorter learning curves when teams adapt proven concepts rather than inventing processes from scratch.',
+    keyRisk: 'Practices copied without respecting sector economics or union norms often fail in translation.',
+    accent: '#A78BFA',
   },
 ];
 
-export interface ImpactMetric {
+export interface TargetIndicator {
   label: string;
-  value: string;
-  baseline: string;
+  whatItMeasures: string;
+  baselineNeeded: string;
   domain: string;
 }
 
-export const IMPACT_BENCHMARKS: ImpactMetric[] = [
-  { label: 'Cash-Flow Velocity', value: '3.8x', baseline: '90–120d → <14d milestone escrow', domain: 'Capital & Crew' },
-  { label: 'Discovery Search Latency', value: '-94%', baseline: 'Closed WhatsApp rings → Verified index', domain: 'Talent & IP' },
-  { label: 'Sync Licensing Turnaround', value: '72 hrs', baseline: 'Down from 8 weeks via cue validation', domain: 'Rights & Music' },
-  { label: 'Subsidy Audit Recovery', value: '90 days', baseline: 'Down from 18 months via pre-vetted packs', domain: 'Policy & Rebates' },
-  { label: 'Shoot Budget Variance', value: '-18%', baseline: 'Live critical-path dependency telemetry', domain: 'Production' },
-  { label: 'Brand Workflow Disputes', value: '-92%', baseline: 'Pre-script guardrails & deliverable sign-offs', domain: 'Brand & Creators' },
-];
-
-export const KNOWLEDGE_GOVERNANCE_PRINCIPLES = [
+export const TARGET_INDICATORS: TargetIndicator[] = [
   {
-    title: 'Informed, Revocable Consent',
-    detail: 'Nothing is collected without explicit agreement. Contributors can correct, restrict, or withdraw accounts at any time.',
+    label: 'Invoice-to-Payment Cycle',
+    whatItMeasures: 'Median days from verified wrap/delivery to cleared payment.',
+    baselineNeeded: 'De-identified historical invoice & payment timestamps.',
+    domain: 'Cash Flow',
   },
   {
-    title: 'Zero Commercialization of Vulnerability',
-    detail: 'DigiSynq never sells identifiable worker complaints, blacklist data, or raw creator vulnerability to third parties.',
+    label: 'Role Discovery Lead Time',
+    whatItMeasures: 'Days to shortlist qualified, available specialists for defined specs.',
+    baselineNeeded: 'Comparable open briefs across metro and regional channels.',
+    domain: 'Talent & Craft',
   },
   {
-    title: '24-Month Retention & Data Minimization',
-    detail: 'Only analytical context needed for the stated purpose is collected; raw submissions expire after 24 months.',
+    label: 'Cue-Sheet Completeness',
+    whatItMeasures: 'Share of delivered cues carrying verified creator/rights IDs.',
+    baselineNeeded: 'Pre-release QC audit logs across a willing cohort.',
+    domain: 'Rights & Music',
   },
   {
-    title: 'Separation of Fact, Hypothesis & Allegation',
-    detail: 'Unproven allegations are never published as findings; weak claims are visually designed to look weak.',
+    label: 'Permit & Rebate Turnaround',
+    whatItMeasures: 'Elapsed time from complete filing to written approval or disbursement.',
+    baselineNeeded: 'Regional film-commission calendars and redacted case timelines.',
+    domain: 'Governance',
   },
   {
-    title: 'Decoupling Payer from Contributor',
-    detail: 'Organizations funding research or pilots cannot dictate findings, silence negative signals, or access protected sources.',
+    label: 'Post-Lock Schedule Drift',
+    whatItMeasures: 'Days lost between planned picture lock and final QC master.',
+    baselineNeeded: 'Production calendars vs. actual turnover & change-order logs.',
+    domain: 'Production',
   },
   {
-    title: 'Transparent Failure Archive',
-    detail: 'Failed pilots and negative side effects are published openly alongside successes so the ecosystem stops repeating errors.',
+    label: 'Unresolved Handoff Exceptions',
+    whatItMeasures: 'Count of missing assets, unclear specs, or disputed scopes per project.',
+    baselineNeeded: 'Shared wrap checklists across comparable projects.',
+    domain: 'Coordination',
   },
 ];

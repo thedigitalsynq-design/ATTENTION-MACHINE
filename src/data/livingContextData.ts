@@ -7,147 +7,156 @@ export interface LivedSituation {
   upstreamDependsOn: string[];
   downstreamImpacts: string[];
   invisibleDependency: string;
-  overlookedOpportunity: string;
-  syncShift: string;
+  possibleDirection: string;
   connectedNodeIds: string[];
+  relatedRoute: string;
+  relatedLabel: string;
   accent: string;
 }
 
 export const LIVED_SITUATIONS: LivedSituation[] = [
   {
     id: 'delayed-payout',
-    prompt: 'My work wrapped months ago, and the payment is still stuck with no clear owner.',
+    prompt: 'My work wrapped weeks ago, and payment is still pending with no clear owner.',
     signalTag: 'Cash-Flow Friction',
-    emergentRole: 'You are operating at the Delivery-to-Settlement Boundary',
+    emergentRole: 'Sitting at the Delivery-to-Settlement Boundary',
     whereYouSit:
-      'Your craft or service already generated value on set or in post, yet your liquidity is frozen inside an invisible four-party handoff.',
-    upstreamDependsOn: ['Distributor milestone sign-off', 'Line-producer cost-code verification'],
-    downstreamImpacts: ['Your ability to book the next project', 'Sub-vendor & crew household stability'],
+      'Your work is already complete, yet payment waits on an internal approval chain you cannot see.',
+    upstreamDependsOn: ['Distributor/client milestone sign-off', 'Accounting cost-code matching'],
+    downstreamImpacts: ['Capacity to take the next booking', 'Small-vendor operating buffer'],
     invisibleDependency:
-      'Submission, approval, invoicing, and payment run sit across four separate inboxes—none of them share a live status or escalation clock.',
-    overlookedOpportunity:
-      'Milestone-linked escrow tied directly to signed technical wrap releases working capital in under 14 days instead of 90–120.',
-    syncShift: '3.8x faster cash-flow velocity with zero litigation.',
+      'Submission, approval, invoicing, and payment often belong to separate people with no shared status view.',
+    possibleDirection:
+      'Explicit due dates, one named approval owner, and milestone-linked wrap checklists.',
     connectedNodeIds: ['production', 'talent', 'finance', 'exhibition'],
+    relatedRoute: '/problems',
+    relatedLabel: 'Inspect Payment Latency Hypothesis',
     accent: '#F59E0B',
   },
   {
     id: 'unseen-craft',
-    prompt: 'We have world-class craft or original stories, but decisions stay inside closed circles.',
+    prompt: 'We hold strong regional craft or original stories, yet decisions stay inside familiar circles.',
     signalTag: 'Discovery Asymmetry',
-    emergentRole: 'You are holding Unindexed Ecosystem Capacity',
+    emergentRole: 'Holding Unindexed Ecosystem Capacity',
     whereYouSit:
-      'Outside metropolitan referral rings, your capability is invisible to studios and commissioners who are simultaneously reporting chronic shortages.',
-    upstreamDependsOn: ['Commissioning briefs & slate mandates', 'Verifiable pipeline & rights provenance'],
-    downstreamImpacts: ['Regional creative economies', 'Originality & cultural depth of released slates'],
+      'Outside major metro referral loops, capable practitioners and stories are difficult for busy teams to verify quickly.',
+    upstreamDependsOn: ['Clear commissioning briefs', 'Current rights or pipeline readiness'],
+    downstreamImpacts: ['Regional career sustainability', 'Diversity of stories reaching screens'],
     invisibleDependency:
-      'Gatekeepers retreat to personal WhatsApp circles because no neutral, verifiable credentialing or pre-cleared IP registry exists.',
-    overlookedOpportunity:
-      'Open credentialing sandboxes and permissioned IP registries connect regional talent and books directly to active development desks.',
-    syncShift: '94% reduction in discovery latency; 68% faster contracting.',
+      'Gatekeepers lean on informal contacts because verifying unknown capabilities feels slow and risky.',
+    possibleDirection:
+      'Small format-based readiness samples and permissioned catalogs with clear contact and rights info.',
     connectedNodeIds: ['ip', 'talent', 'sectors', 'creators'],
+    relatedRoute: '/coordination',
+    relatedLabel: 'Explore Role Handoffs',
     accent: '#38BDF8',
   },
   {
     id: 'cascade-crunch',
-    prompt: 'One upstream delay keeps compressing our schedule, forcing impossible overtime.',
-    signalTag: 'Cascade Shock Wave',
-    emergentRole: 'You are absorbing Downstream Schedule Compression',
+    prompt: 'An upstream delay keeps compressing our schedule and forcing late overtime.',
+    signalTag: 'Schedule Compression',
+    emergentRole: 'Absorbing Downstream Schedule Risk',
     whereYouSit:
-      'You sit at the receiving end of uncommunicated script changes, late turnovers, or missing set logs—absorbing risk created days earlier.',
-    upstreamDependsOn: ['On-set call sheets & script lock', 'Permit & talent availability telemetry'],
-    downstreamImpacts: ['Finishing quality & master QC', 'Release window & marketing commitments'],
+      'Late script tweaks, missing set logs, or shifted shoot dates propagate straight into finishing deadlines.',
+    upstreamDependsOn: ['Call sheets & script stability', 'Permit and talent availability'],
+    downstreamImpacts: ['Finishing quality & QC', 'Crew fatigue & release timing'],
     invisibleDependency:
-      '27 disconnected production tools mean a 3-hour set delay never triggers an automated warning or signed change order for post and VFX.',
-    overlookedOpportunity:
-      'Live critical-path telemetry and mandatory turnover checklists protect finishing windows before overtime compounds.',
-    syncShift: 'Eliminates 3–5 days of idle downtime per block; -18% budget variance.',
+      'Separate spreadsheets and verbal updates rarely alert post-production teams until deadlines are tight.',
+    possibleDirection:
+      'Mandatory turnover checklists and quick written impact checks on post-lock revisions.',
     connectedNodeIds: ['production', 'talent', 'sectors', 'governance'],
-    accent: '#F43F5E',
+    relatedRoute: '/opportunities',
+    relatedLabel: 'See Scenario D: Creative Alignment',
+    accent: '#FB7185',
   },
   {
     id: 'audience-lock',
-    prompt: 'Our work resonated deeply with audiences, yet we cannot see the data or reach screens.',
-    signalTag: 'Distribution & Data Blindness',
-    emergentRole: 'You are separated from Your Own Audience Signal',
+    prompt: 'Audiences respond to our work, yet securing screens or reading clear feedback is hard.',
+    signalTag: 'Exhibition & Data Gap',
+    emergentRole: 'Separated From Audience Signal',
     whereYouSit:
-      'Platforms and multiplex algorithms mediate who discovers your work and keep behavioral telemetry locked behind closed walls.',
-    upstreamDependsOn: ['Multiplex & algorithmic slot allocation', 'Localized marketing & community pooling'],
-    downstreamImpacts: ['Ability to finance your next project', 'Long-term community sustainability'],
+      'Booking decisions and platform feeds mediate who discovers a title and limit visibility into local demand.',
+    upstreamDependsOn: ['Screen slot allocation', 'Timely delivery of localized masters'],
+    downstreamImpacts: ['Recoupment of current title', 'Ability to back the next original work'],
     invisibleDependency:
-      '85%+ of screens default to franchise tentpoles while indie and regional communities have no way to signal pre-committed demand.',
-    overlookedOpportunity:
-      'Community pre-commitment demand pooling turns empty midweek screen inventory into guaranteed, profitable exhibition.',
-    syncShift: 'Neutral telemetry corridors & community-backed screen unlocks.',
+      'Exhibitors lack advance local demand signals, while community outreach is disconnected from ticketing.',
+    possibleDirection:
+      'Pre-committed community screenings in off-peak slots tied to transparent ticket links.',
     connectedNodeIds: ['audiences', 'exhibition', 'marketing', 'commerce'],
+    relatedRoute: '/opportunities',
+    relatedLabel: 'See Scenario A: Distribution',
     accent: '#2DD4BF',
   },
   {
     id: 'royalty-leak',
-    prompt: 'Our music or IP is airing across platforms, yet royalties vanish before reaching us.',
-    signalTag: 'Metadata & Rights Leakage',
-    emergentRole: 'You are losing Value at the Attribution Handoff',
+    prompt: 'Our music or IP is circulating, yet credit attribution and reporting stay unclear.',
+    signalTag: 'Rights & Metadata Gap',
+    emergentRole: 'Losing Clarity at the Attribution Handoff',
     whereYouSit:
-      'Your creative work travels through broadcast and streaming pipes without durable machine-readable identity attached.',
-    upstreamDependsOn: ['First-recording split sheets', 'Broadcast traffic & QC delivery gates'],
-    downstreamImpacts: ['Recurring creator income', 'Speed of global sync & adaptation licensing'],
+      'Works move across broadcast and digital channels without complete, reconciled identifiers attached.',
+    upstreamDependsOn: ['Early signed split sheets', 'Delivery QC metadata checks'],
+    downstreamImpacts: ['Predictable creator income', 'Speed of future licensing clearance'],
     invisibleDependency:
-      '74% of broadcast music cues carry missing or misspelled ISRC/ISAN/IPI tags, stranding 40%+ of royalties in black-box pools.',
-    overlookedOpportunity:
-      'Automated cue-sheet validation at delivery gates and pre-cleared split templates turn lost royalties into predictable liquidity.',
-    syncShift: 'Sync licensing cut from 8 weeks to 72 hours; audit-proof tracking.',
+      'Late or inconsistent ISRC/ISAN/IPI entries complicate matching between airplay logs and rights ledgers.',
+    possibleDirection:
+      'Settle split sheets at recording and verify cue-sheet completeness prior to master handoff.',
     connectedNodeIds: ['ip', 'rights', 'commerce', 'exhibition'],
-    accent: '#8B5CF6',
+    relatedRoute: '/opportunities',
+    relatedLabel: 'See Scenario C: Revenue Intelligence',
+    accent: '#A78BFA',
   },
   {
     id: 'capital-blindness',
-    prompt: 'We want to back original projects, yet every slate carries opaque risk and erratic recoupment.',
+    prompt: 'Backing original projects feels harder because risk and reporting vary wildly.',
     signalTag: 'Underwriting Opacity',
-    emergentRole: 'You are underwriting Without Comparable Ecosystem Telemetry',
+    emergentRole: 'Evaluating Without Comparable Baselines',
     whereYouSit:
-      'Capital only flows toward problems described clearly enough to be underwritten—leaving original regional slates starved while franchises repeat.',
-    upstreamDependsOn: ['Standardized budget cost codes', 'Audited audience & demand benchmarks'],
-    downstreamImpacts: ['Greenlight diversity', 'Production cash-flow stability'],
+      'Inconsistent budgets and closed performance reporting make smaller originals harder to compare than franchises.',
+    upstreamDependsOn: ['Consistent cost-code definitions', 'Clear recoupment terms'],
+    downstreamImpacts: ['Breadth of greenlit slates', 'Cash-flow stability for productions'],
     invisibleDependency:
-      'Non-standard deal structures and guarded platform viewership numbers force financiers into defensive sequel formulas.',
-    overlookedOpportunity:
-      'Modular pre-production audience testing and pre-formalized recoupment waterfalls de-risk original slates.',
-    syncShift: 'Financial close expedited from 120 days to 24 days.',
+      'Ambiguous reporting definitions—not merely lack of funds—can block prudent capital from moving.',
+    possibleDirection:
+      'Agree plain-language waterfall summaries and bounded milestone checkpoints before greenlight.',
     connectedNodeIds: ['finance', 'sectors', 'ip', 'commerce'],
+    relatedRoute: '/impact',
+    relatedLabel: 'Review Adoption Constraints',
     accent: '#10B981',
   },
   {
     id: 'platform-serfdom',
-    prompt: 'We built an audience directly, yet one algorithm shift can cut our reach and revenue overnight.',
+    prompt: 'Our community grew on one platform, yet sudden feed or payout shifts destabilize reach.',
     signalTag: 'Platform Dependency',
-    emergentRole: 'You are creating Value Behind a Closed Platform Wall',
+    emergentRole: 'Operating Inside Closed Distribution Rules',
     whereYouSit:
-      'Your community relationship lives inside centralized recommendation feeds rather than a portable ledger you actually hold.',
-    upstreamDependsOn: ['Algorithmic feed rules', 'Brand-creator licensing clarity'],
-    downstreamImpacts: ['Creator burnout & output pressure', 'Cross-media IP adaptation'],
+      'Audience access depends heavily on recommendation algorithms whose priorities can change abruptly.',
+    upstreamDependsOn: ['Algorithmic ranking rules', 'Brand-creator licensing clarity'],
+    downstreamImpacts: ['Creator workload & burnout', 'Cross-medium IP resilience'],
     invisibleDependency:
-      'Platforms monetize your engagement while retaining audience ownership and shifting take-rates unilaterally.',
-    overlookedOpportunity:
-      'Sovereign audience relationship ledgers and pre-cleared brand governance protocols protect creator autonomy.',
-    syncShift: '92% fewer brand-creator disputes; portable community equity.',
+      'Engagement metrics do not automatically translate into portable audience relationships.',
+    possibleDirection:
+      'Pair platform reach with direct community lists and clear, repeatable commercial agreements.',
     connectedNodeIds: ['creators', 'audiences', 'marketing', 'commerce'],
+    relatedRoute: '/intelligence',
+    relatedLabel: 'See Platform Lock-In Loop',
     accent: '#38BDF8',
   },
   {
     id: 'permit-gridlock',
-    prompt: 'Every shoot or cross-state release stalls on overlapping permits, subsidies, and compliance.',
-    signalTag: 'Regulatory & Policy Friction',
-    emergentRole: 'You are navigating Unharmonized Jurisdictional Boundaries',
+    prompt: 'Shoots or releases stall across overlapping permits, clearances, and rebate steps.',
+    signalTag: 'Regulatory Friction',
+    emergentRole: 'Navigating Separate Jurisdictional Desks',
     whereYouSit:
-      'Municipal, heritage, traffic, censor, and tax-rebate rules operate in separate silos—delaying shoots and freezing capital for 18 months.',
-    upstreamDependsOn: ['State film commissions & municipal desks', 'Pre-vetted compliance packs'],
-    downstreamImpacts: ['Shoot schedule certainty', 'Cross-territory co-production viability'],
+      'Local permissions, certifications, and rebate paperwork follow independent timelines with little shared visibility.',
+    upstreamDependsOn: ['Municipal & film-commission rules', 'Complete compliance documentation'],
+    downstreamImpacts: ['Shoot schedule certainty', 'Working-capital lockup awaiting rebates'],
     invisibleDependency:
-      'A single 3-block exterior shoot requires 7 separate approvals with no shared status or single-window coordination.',
-    overlookedOpportunity:
-      'Single-window municipal permit bridges and pre-vetted subsidy packs compress rebate recovery from 18 months to 90 days.',
-    syncShift: 'Subsidy recovery 18 months → 90 days; zero last-minute permit halts.',
+      'Small missing documents restart approval clocks when no single checklist covers every authority.',
+    possibleDirection:
+      'Locally maintained permit packs and pre-submission compliance reviews with regional guides.',
     connectedNodeIds: ['governance', 'production', 'finance', 'sectors'],
+    relatedRoute: '/coordination',
+    relatedLabel: 'View Governance Corridor',
     accent: '#F59E0B',
   },
 ];
@@ -162,103 +171,107 @@ export interface RippleScenario {
     fragmentedEffect: string;
     synchronizedEffect: string;
   }[];
-  summaryMetric: string;
+  summaryNote: string;
+  caveat: string;
 }
 
 export const RIPPLE_SCENARIOS: RippleScenario[] = [
   {
     id: 'set-delay',
-    title: 'A 3-Hour On-Set Delay',
-    trigger: 'Lead talent arrives 3 hours late to an exterior location.',
-    summaryMetric: '4-day shoot overrun & 40% post crunch → Contained within same schedule block',
+    title: 'An Exterior Shoot Delay',
+    trigger: 'Illustrative trigger: Key talent or gear arrives several hours late to a daylight location.',
+    summaryNote: 'Uncoordinated reaction compounds downstream; shared early alerts help teams adjust cover options.',
+    caveat: 'Actual impact depends on weather, backup location availability, and union turnaround rules.',
     nodes: [
       {
         id: 'r1',
         label: 'Location & Permits',
-        fragmentedEffect: 'Daylight window missed; heritage permit expires without extension.',
-        synchronizedEffect: 'Early-warning alert auto-flags backup interior cover set.',
+        fragmentedEffect: 'Daylight slot slips; permit window may expire before rescheduling is clear.',
+        synchronizedEffect: 'Early notice prompts prompt check of cover set or permit extension.',
       },
       {
         id: 'r2',
-        label: 'Crew & Equipment',
-        fragmentedEffect: 'Turnaround rules violated; 4 extra shoot days & rental penalties triggered.',
-        synchronizedEffect: 'Call times rebalance dynamically; zero unbudgeted overtime.',
+        label: 'Crew & Rentals',
+        fragmentedEffect: 'Overtime or extra rental days accumulate before schedules update.',
+        synchronizedEffect: 'Affected leads review turnaround impact before next-day call sheet locks.',
       },
       {
         id: 'r3',
-        label: 'Editorial & VFX',
-        fragmentedEffect: 'Finishing window compressed by 40%; artists forced into 24-hour crunch.',
-        synchronizedEffect: 'Pre-cleared turnover gates preserve post schedule integrity.',
+        label: 'Post & VFX',
+        fragmentedEffect: 'Added shoot days eat into finishing time with no written adjustment.',
+        synchronizedEffect: 'Updated turnover dates reach post early so priorities can be rebalanced.',
       },
       {
         id: 'r4',
-        label: 'Platform & Release',
-        fragmentedEffect: 'Delivery missed; marketing flight wasted and contractual fine triggered.',
-        synchronizedEffect: 'Master arrives on schedule; release window holds.',
+        label: 'Release Window',
+        fragmentedEffect: 'Delivery slips raise stress across marketing and exhibition booking.',
+        synchronizedEffect: 'Deliberate tradeoff chosen early—protecting key scenes and delivery clarity.',
       },
     ],
   },
   {
     id: 'missing-cue',
-    title: 'One Missing Cue Identifier',
-    trigger: 'Final broadcast master ships without verified composer/lyricist ISRC & IPI tags.',
-    summaryMetric: '40%+ royalties stranded & 8-week sync delays → 72-hour automated clearance',
+    title: 'Incomplete Music Metadata',
+    trigger: 'Illustrative trigger: Broadcast master ships with missing or misspelled composer/lyricist IDs.',
+    summaryNote: 'Fixing attribution prior to air reduces downstream tracking friction across partners.',
+    caveat: 'Clean metadata supports accurate matching; it cannot resolve disputed contract shares.',
     nodes: [
       {
         id: 'r1',
-        label: 'Delivery QC Gate',
-        fragmentedEffect: 'Master accepted with incomplete paper cue sheet.',
-        synchronizedEffect: 'Automated cue-sheet validator catches missing IDs before air.',
+        label: 'Delivery QC',
+        fragmentedEffect: 'Incomplete paper cue sheet passes unnoticed during release rush.',
+        synchronizedEffect: 'Simple checklist flags blank identifiers before master sign-off.',
       },
       {
         id: 'r2',
         label: 'Broadcaster / OTT',
-        fragmentedEffect: '12,000 broadcast hours logged with unassigned music credits.',
-        synchronizedEffect: 'Fingerprinting engine matches verified split ledger automatically.',
+        fragmentedEffect: 'Airplay logs record ambiguous or unassigned music credits.',
+        synchronizedEffect: 'Consistent identifiers match logs cleanly against rights records.',
       },
       {
         id: 'r3',
-        label: 'Collecting Society',
-        fragmentedEffect: 'Royalties sit unclaimed in black-box suspense accounts for years.',
-        synchronizedEffect: 'Direct PRO payout bridge routes micro-royalties cleanly.',
+        label: 'Rights Society',
+        fragmentedEffect: 'Unmatched payouts sit in holding queues awaiting manual inquiry.',
+        synchronizedEffect: 'Fewer clerical exceptions delay reconciliation.',
       },
       {
         id: 'r4',
-        label: 'Composer & Lyricist',
-        fragmentedEffect: 'Zero visibility; forced into informal disputes or lost income.',
-        synchronizedEffect: 'Transparent, recurring royalty statements arrive on cycle.',
+        label: 'Creators & Publishers',
+        fragmentedEffect: 'Delayed visibility sparks confusion over whether airplay occurred.',
+        synchronizedEffect: 'Clearer statements distinguish verified payouts from contract terms.',
       },
     ],
   },
   {
     id: 'trapped-invoice',
-    title: 'An Inbox-Trapped Invoice',
-    trigger: 'Technical wrap completes, but invoice approval sits across 4 disconnected parties.',
-    summaryMetric: '90–120 day payment freeze → <14 day milestone escrow release',
+    title: 'An Unowned Invoice Handoff',
+    trigger: 'Illustrative trigger: Work wraps, yet invoice approval moves across multiple silent inboxes.',
+    summaryNote: 'Named owners and visible aging turn opaque waiting into actionable status.',
+    caveat: 'Visibility improves clarity, though underlying cash availability still governs final payout.',
     nodes: [
       {
         id: 'r1',
-        label: 'Technical Crew / Vendor',
-        fragmentedEffect: 'Submits PDF invoice with no shared status or due date.',
-        synchronizedEffect: 'Signed wrap log triggers instant milestone verification.',
+        label: 'Crew / Vendor',
+        fragmentedEffect: 'Submits invoice without knowing who approves next or when payment runs.',
+        synchronizedEffect: 'Receives checklist confirmation tied to signed wrap log.',
       },
       {
         id: 'r2',
         label: 'Production Accounts',
-        fragmentedEffect: 'Waits silently on mismatched cost codes and verbal approvals.',
-        synchronizedEffect: 'Unified cost-code dictionary validates within 24 hours.',
+        fragmentedEffect: 'Pauses silently on mismatched cost code or missing PO reference.',
+        synchronizedEffect: 'Flags specific missing field immediately instead of letting it age.',
       },
       {
         id: 'r3',
-        label: 'Studio / Financier',
-        fragmentedEffect: 'Holds 20% tranche pending months-long bureaucratic audit.',
-        synchronizedEffect: 'Pre-agreed escrow covenant releases tranche automatically.',
+        label: 'Studio / Payer',
+        fragmentedEffect: 'Final tranche awaits multi-department sign-off without deadline.',
+        synchronizedEffect: 'Follows agreed payment calendar or partner escrow trigger where adopted.',
       },
       {
         id: 'r4',
-        label: 'Next Production Cycle',
-        fragmentedEffect: 'Skilled crew leaves industry or pads future rates for risk.',
-        synchronizedEffect: '3.8x cash-flow velocity strengthens trust across ecosystem.',
+        label: 'Working Trust',
+        fragmentedEffect: 'Freelancers pad future quotes or hesitate to return on future shoots.',
+        synchronizedEffect: 'Predictable communication lowers friction across repeat collaborations.',
       },
     ],
   },
@@ -278,31 +291,32 @@ export interface PerspectiveEvent {
 
 export const PERSPECTIVE_PRISM_EVENT: PerspectiveEvent = {
   id: 'unreleased-indie',
-  eventTitle: 'Why an Acclaimed Regional Film Cannot Find Screens',
-  context: 'Click each perspective to see how four corners of the same ecosystem interpret the exact same event.',
+  eventTitle: 'Why an Acclaimed Regional Film Struggles to Secure Screens',
+  context:
+    'Illustrative example: Select each perspective to see how four participants experience different parts of the same release.',
   perspectives: [
     {
-      actor: 'The Filmmaker & Crew',
-      sees: 'Festival awards and passionate local audiences, yet multiplexes offer only 3 unpromoted morning slots.',
-      misses: 'How fixed VPF costs and exhibitor seat-occupancy risk algorithms actually price out unbacked releases.',
+      actor: 'Filmmaker & Crew',
+      sees: 'Strong festival response and enthusiastic niche viewers, yet limited showtime offers.',
+      misses: 'How fixed projection costs and opening-day occupancy targets shape booking risk.',
       color: '#F59E0B',
     },
     {
-      actor: 'The Exhibitor & Booker',
-      sees: 'High risk of empty seats on unfamiliar non-franchise titles when tentpoles guarantee baseline footfall.',
-      misses: 'Latent diaspora and micro-community demand that would pre-commit tickets if given a coordination channel.',
+      actor: 'Exhibitor & Booker',
+      sees: 'Uncertain seat demand for an unfamiliar title compared with predictable franchise releases.',
+      misses: 'Local film clubs or diaspora audiences who might commit early if offered a clear booking link.',
       color: '#38BDF8',
     },
     {
-      actor: 'The Researcher & Operator',
-      sees: 'A structural market-legibility failure—not a lack of audience interest or artistic quality.',
-      misses: 'Real-time ticketing commitment data needed to prove viability to booking managers before release week.',
+      actor: 'Analyst / Operator',
+      sees: 'An information and coordination gap between latent interest and booking confidence.',
+      misses: 'Verified city-level ticket commitments needed before generalizing demand.',
       color: '#2DD4BF',
     },
     {
-      actor: 'The Financier & Policy Body',
-      sees: 'Low theatrical recoupment on regional indies, reinforcing reluctance to underwrite original non-metro slates.',
-      misses: 'That community demand-pooling + flexible VPF tiers can de-risk exhibition before a single showtime locks.',
+      actor: 'Financier / Public Body',
+      sees: 'Weak historical recoupment on smaller theatrical runs, encouraging caution on new originals.',
+      misses: 'Whether staged community releases or off-peak partnerships could test viability at lower risk.',
       color: '#10B981',
     },
   ],

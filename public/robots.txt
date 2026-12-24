@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thedigitalsynq-design.github.io/ATTENTION-MACHINE/sitemap.xml

@@ -1,49 +1,140 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Archivo", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Bold typographic weight scale */
+  --font-weight-normal: 500;
+  --font-weight-medium: 600;
+  --font-weight-semibold: 700;
+  --font-weight-bold: 800;
+  --font-weight-extrabold: 900;
 }
 
 @layer base {
   html {
     background-color: #05070B;
-    color: #F1F5F9;
+    color: #F4F6FA;
     font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
+    background-color: #05070B;
+    font-weight: 500;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+    letter-spacing: -0.028em;
+    font-weight: 800;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2DD4BF;
+    outline-offset: 2px;
   }
 }
 
-/* Subtle organic ambient field */
+/* Anodized obsidian atmospheric backdrop with soft zenith lighting */
 .bg-ecosystem-field {
+  position: relative;
+  background-color: #05070B;
   background-image:
-    radial-gradient(circle at 20% 15%, rgba(45, 212, 191, 0.06), transparent 40%),
-    radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.05), transparent 45%),
-    radial-gradient(circle at 50% 80%, rgba(139, 92, 246, 0.04), transparent 50%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(45, 212, 191, 0.085), transparent 65%),
+    radial-gradient(ellipse 55% 38% at 88% 12%, rgba(56, 189, 248, 0.055), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 30%, rgba(167, 139, 250, 0.035), transparent 70%);
 }
 
-/* Minimal hairline glass */
+/* Masked architectural grid fading gently to edges */
+.bg-ecosystem-field::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 18%, black 15%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 18%, black 15%, transparent 80%);
+}
+
+/* Subtle ambient overhead lighting replaces expensive SVG feTurbulence filter */
+.bg-ecosystem-field::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.015) 0%, transparent 28%);
+}
+
+.bg-ecosystem-field > main,
+.bg-ecosystem-field > footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Crisp tonal surfaces with specular hairlines — GPU-friendly opacity without heavy nested blurs */
 .glass-surface {
-  background: rgba(11, 15, 23, 0.68);
-  backdrop-filter: blur(20px);
+  background: linear-gradient(180deg, rgba(16, 21, 31, 0.9) 0%, rgba(10, 14, 21, 0.94) 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.075),
+    0 20px 48px -28px rgba(0, 0, 0, 0.72);
 }
 
 .glass-surface-strong {
-  background: rgba(15, 21, 33, 0.86);
-  backdrop-filter: blur(24px);
+  background: linear-gradient(180deg, rgba(20, 27, 40, 0.94) 0%, rgba(12, 16, 25, 0.96) 100%);
   border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.11),
+    0 24px 56px -26px rgba(0, 0, 0, 0.8);
 }
 
+/* Delicate recessed instrument well */
+.instrument-well {
+  background: rgba(6, 9, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle section hairline divider */
+.hairline-t {
+  border-top: 1px solid rgba(255, 255, 255, 0.075);
+}
+
+.hairline-b {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+}
+
+/* Crisp headline gradient accent */
+.text-luminous {
+  background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 48%, #5EEAD4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fluid micro-animations */
 @keyframes dashFlow {
   to {
     stroke-dashoffset: -32;
@@ -52,36 +143,66 @@
 
 @keyframes softPulse {
   0%, 100% {
-    opacity: 0.45;
+    opacity: 0.35;
     transform: scale(1);
   }
   50% {
-    opacity: 1;
+    opacity: 0.85;
     transform: scale(1.06);
   }
 }
 
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .animate-dash-flow {
-  stroke-dasharray: 5 5;
-  animation: dashFlow 1.6s linear infinite;
+  stroke-dasharray: 4 6;
+  animation: dashFlow 2.6s linear infinite;
 }
 
 .animate-soft-pulse {
-  animation: softPulse 3.2s ease-in-out infinite;
+  animation: softPulse 3.8s ease-in-out infinite;
 }
 
-/* Custom subtle scrollbars */
+.animate-panel-reveal {
+  animation: panelReveal 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-dash-flow,
+  .animate-soft-pulse,
+  .animate-pulse,
+  .animate-panel-reveal {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Minimal custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #05070B;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.14);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.26);
 }

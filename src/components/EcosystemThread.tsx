@@ -9,40 +9,40 @@ interface ThreadLink {
 
 const THREAD_MAP: Record<string, ThreadLink> = {
   '/ecosystem': {
-    nextPath: '/intelligence',
-    nextLabel: 'Explore Patterns',
-    prompt: 'Once you see how every node connects, a deeper question emerges:',
-    insight: 'Why do the same breakdowns keep repeating—and how do we separate signal from noise?',
-  },
-  '/intelligence': {
     nextPath: '/problems',
-    nextLabel: 'Trace Friction',
-    prompt: 'Patterns reveal where the system loops. Now look beneath the surface:',
-    insight: 'Watch how dozens of industry symptoms radiate from just four structural root conditions.',
+    nextLabel: 'Next: Frictions',
+    prompt: 'Once you see how participants link together:',
+    insight: 'Explore eight recurring friction hypotheses and inspect what could prove each wrong.',
   },
   '/problems': {
-    nextPath: '/coordination',
-    nextLabel: 'Enter Sync',
-    prompt: 'Once a root cause is clear, coordination replaces blame:',
-    insight: 'Explore how 30 roles, 8 corridors, and neutral handoff covenants align without ownership.',
+    nextPath: '/intelligence',
+    nextLabel: 'Next: How It Works',
+    prompt: 'Spotting symptoms is only the starting point:',
+    insight: 'See the feedback spirals and evidence ladder designed to prevent overclaiming.',
   },
-  '/coordination': {
+  '/intelligence': {
     nextPath: '/opportunities',
-    nextLabel: 'Uncover Possibility',
-    prompt: 'When friction clears, dormant value becomes visible:',
-    insight: 'See how unoptioned IP, regional craft, and idle screens unlock compounding growth.',
+    nextLabel: 'Next: Scenarios',
+    prompt: 'Apply that reasoning to concrete situations:',
+    insight: 'Walk through four illustrative cinema and entertainment scenarios with real tradeoffs.',
   },
   '/opportunities': {
+    nextPath: '/coordination',
+    nextLabel: 'Next: Coordination',
+    prompt: 'Turn scenarios into practical handoffs:',
+    insight: 'Browse 30 illustrative roles, common friction points, and eight coordination domains.',
+  },
+  '/coordination': {
     nextPath: '/impact',
-    nextLabel: 'Enter Memory',
-    prompt: 'Opportunity only compounds when lessons stay alive:',
-    insight: 'Explore the Knowledge Galaxy, audited outcome shifts, and the trust rules that protect truth.',
+    nextLabel: 'Next: About & Maturity',
+    prompt: 'Before trusting any concept, check its limits:',
+    insight: 'Review what is actually built here, what remains hypothetical, and key adoption constraints.',
   },
   '/impact': {
     nextPath: '/',
-    nextLabel: 'Return to Reveal',
-    prompt: 'Ecosystem memory returns to lived experience—closing the loop:',
-    insight: 'Re-enter the living constellation with a sharper view of where you fit and what comes next.',
+    nextLabel: 'Return Home',
+    prompt: 'Ready to review the concise overview?',
+    insight: 'Go back to the opening summary and interactive context walkthrough.',
   },
 };
 
@@ -59,9 +59,9 @@ export function EcosystemThread({ currentPath, onNavigate }: EcosystemThreadProp
     <div className="mt-16 glass-surface rounded-3xl p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
       <div className="space-y-1.5 max-w-2xl">
         <div className="font-mono text-xs uppercase tracking-widest text-[#2DD4BF]">
-          Continue the Ecosystem Thread
+          Continue Reading
         </div>
-        <div className="text-sm text-slate-400">{link.prompt}</div>
+        <div className="text-sm text-slate-300">{link.prompt}</div>
         <div className="font-display text-lg font-semibold text-white">{link.insight}</div>
       </div>
 
@@ -69,12 +69,12 @@ export function EcosystemThread({ currentPath, onNavigate }: EcosystemThreadProp
         type="button"
         onClick={() => {
           onNavigate(link.nextPath);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0, behavior: 'auto' });
         }}
-        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#2DD4BF] text-[#05070B] font-semibold text-sm hover:bg-[#5EEAD4] transition-colors cursor-pointer shrink-0"
+        className="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-full bg-[#2DD4BF] text-[#05070B] font-semibold text-sm hover:bg-[#5EEAD4] transition-all cursor-pointer shrink-0 shadow-[0_10px_28px_-10px_rgba(45,212,191,0.45)]"
       >
         {link.nextLabel}
-        <ArrowRight className="w-4 h-4" />
+        <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </button>
     </div>
   );

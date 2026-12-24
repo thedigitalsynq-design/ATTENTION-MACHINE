@@ -1,4 +1,4 @@
-name: Deploy DigiSynq to GitHub Pages
+name: Deploy DIGISYNQ to GitHub Pages
 
 on:
   push:
